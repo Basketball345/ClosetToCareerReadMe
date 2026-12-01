@@ -10,11 +10,11 @@ On the platform, users can view individual items, reserve them, and check out th
 
 ## Table of Contents
 
-1. Getting Started (#getting-started)
-2. Features (#features)
-3. Architecture (#architecture)
-4. Borrowing items using Closet to Career (#borrowing-items-using-closet-to-career)
-6. FAQ (#faq)
+1. [Getting Started](#getting-started)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [Borrowing items using Closet to Career](#borrowing-items-using-closet-to-career)
+6. [FAQ](#faq)
 
 ---
 
