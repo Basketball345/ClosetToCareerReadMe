@@ -38,13 +38,13 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Apply the database migrations.
+Then, initialize the database tables the application needs.
 
 ```bash
 python manage.py migrate
 ```
 
-Optionally, load the demo data to test the application without manually creating items:
+Optionally, load the demo data to quickly test platform features like browsing, reservations, and checkout without having to manually create items.
 
 ```bash
 python manage.py seed_demo
@@ -97,11 +97,11 @@ http://localhost:5173
 
 ### Borrowing items using Closet to Career
 
-Most users on the platform will be borrowers. A typical borrowing workflow begins with the user creating an account or logging in if they already have one. Users can browse and filter clothing currently listed on Closet to Career to find an item that fits their needs. Selecting an item opens its detail page. Here, users can see additional information about the item before deciding to reserve it.
+Most users on the platform will be borrowers. The typical borrowing workflow begins with the user creating an account or logging in if they already have one. Users can then browse and filter clothing currently listed on Closet to Career to find an item that fits their needs. Selecting an item opens its `details` page. Here, users can see additional information about the item before deciding to reserve it.
 
 ![Closet to Career Demo](view_item.gif)
 
-Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. When a user decides to borrow the item, it will no longer be available to other users.
+Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. Once a user decides to borrow an item, it will not be available to other users until it is returned.
 
 ![Closet to Career Demo](borrow.gif)
 
@@ -115,7 +115,7 @@ If another user is already holding an item, another interested user can join its
 
 ### List Clothing
 
-Users can also post items they own by providing information about the item through the Post Item page. This feature is currently under development.
+Users can also post items they are open to lending through the `Post Item` page. This feature is currently under development.
 
 ---
 
