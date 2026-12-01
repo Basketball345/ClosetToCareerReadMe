@@ -14,7 +14,7 @@ On the platform, users can view individual items, reserve them, and check out th
 2. [Features](#features)
 3. [Architecture](#architecture)
 4. [Borrowing items using Closet to Career](#borrowing-items-using-closet-to-career)
-6. [FAQ](#faq)
+5. [FAQ](#faq)
 
 ---
 
@@ -24,10 +24,15 @@ Closet to Career consists of a Django backend and React frontend, both of which 
 
 ### Backend Setup
 
-Create a backend directory, navigate to it, and create a Python virtual environment within it. A precursor to this step is having Python installed.
+After cloning or downloading the project repository, open a terminal in the project's root directory. Navigate to the `backend` directory.
 
 ```bash
 cd backend
+```
+
+Create a Python virtual environment in the `backend` directory. A precursor to this step is having Python installed on your machine. 
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -101,7 +106,7 @@ Selecting an item opens its detail page. Here, users can see additional informat
 
 ### Checkout
 
-Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. When a user decides to the borrow the item, it will no longer be available to other users.
+Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. When a user decides to borrow the item, it will no longer be available to other users.
 
 ![Closet to Career Demo](borrow.gif)
 
@@ -111,7 +116,7 @@ If another user is already holding an item, another interested user can join its
 
 ### List Clothing
 
-User can also post items they own by providing information about the item through the Post Item page.
+Users can also post items they own by providing information about the item through the Post Item page.
 
 ---
 
