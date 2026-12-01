@@ -2,9 +2,9 @@
 
 ![Closet to Career](banner.png)
 
-Closet to Career connects adults seeking formal attire for professional occasions with individuals who want to earn passive income by lending clothing they already own. Our mission is to make professional clothing more accessible. 
+Closet to Career connects adults seeking attire for professional occasions with individuals who want to earn passive income by lending clothing they already own. Our mission is to make professional clothing more accessible. 
 
-On the platform, users can view individual items, reserve them, and check out their reservations. The functionality for lenders to offer their own clothing for others to borrow is currently under development.
+On the platform, users can view formal attire and reserve them for when they need. The functionality for lenders to list their items for others to borrow is currently under development.
 
 ---
 
@@ -101,7 +101,7 @@ Most users on the platform will be borrowers. The typical borrowing workflow beg
 
 ![Closet to Career Demo](view_item.gif)
 
-Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. Once a user completes checkout, the item will be unavailable to other users until it is returned.
+Users have eight minutes to check out an item after reserving it. During this time, the piece becomes unavailable for others to borrow. If checkout is completed, it remains unavailable until it is returned. Otherwise, it becomes available again for others to reserve. 
 
 ![Closet to Career Demo](borrow.gif)
 
@@ -111,19 +111,19 @@ The complete workflow to borrow one item can be visualized with the following di
 
 ### Waitlist
 
-If another user is already holding an item, another interested user can join its waitlist. In the case the original reservation expires, the next eligible user receives the reservation. 
+If another user is already holding an item but has not yet checked out, another interested user can join its waitlist. In the case the original reservation expires, the next eligible user receives the reservation. 
 
 ### List Clothing
 
-Users can also post items they are open to lending through the `Post Item` page. This feature is currently under development.
+Users can post items they are open to lending through the `Post Item` page. They will have to provide information about the clothing such as size, color, type, and condition. This feature is currently under development.
 
 ---
 
 ## Architecture
 
-The React frontend provides the user interface for browsing, reserving, checking out, and listing clothing. It communicates with REST API requests through the Django backend, which handles authentication, user profiles, items, reservations, and checkout. It also reads and writes the application’s persistent data through the database.
+The React frontend provides the user interface for browsing, reserving, checking out, and listing clothing. It communicates with REST API requests through the Django backend, which handles authentication, user profiles, items, reservations, and checkout. The Django backend also reads and writes the application’s persistent data to the database.
 
-A separate reservation expiration worker periodically checks for reservations that have exceeded the eight-minute hold period. Expired reservations are released so that the item can become available to another user.
+A separate reservation expiration worker periodically checks for reservations that have exceeded the eight-minute hold period. Expired reservations are released so that the item can become available to another user on the waitlist.
 
 ![Architecture Diagram](architecture.png)
 
@@ -133,11 +133,11 @@ A separate reservation expiration worker periodically checks for reservations th
 
 ### Why does a reservation only last eight minutes?
 
-The reservation period prevents an item from being held indefinitely. It gives the user time to finish checkout while still allowing the item to become available again if the user forgets / no longer wants it.
+The reservation period prevents an item from being held indefinitely. It gives users a reasonable amount of time to complete checkout while ensuring the item becomes available again in case they forget or no longer want it.
 
 ### Can I use Closet to Career without PostgreSQL?
 
-Yes. The application can use SQLite for a simple local development environment. PostgreSQL is also supported.
+Yes. The application can use SQLite for a simple local development environment. PostgreSQL is important primarily for scalability.
 
 ### Can the same account both borrow and list clothing?
 
