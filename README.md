@@ -2,19 +2,19 @@
 
 ![Closet to Career](banner.png)
 
-Closet to Career connects adults seeking formal attire for professional occasions with individuals who want to earn passive income by lending clothing they already own. Our mission is to make professional clothing more accessble. 
+Closet to Career connects adults seeking formal attire for professional occasions with individuals who want to earn passive income by lending clothing they already own. Our mission is to make professional clothing more accessible. 
 
-On the platform, users can view indvidual items, reserve them, and check out their reservations. They can also list their own clothing for others to borrow. 
+On the platform, users can view individual items, reserve them, and check out their reservations. They can also list their own clothing for others to borrow. 
 
 ---
 
 ## Table of Contents
 
-1. Getting Started
-2. Features
-3. Architecture
-4. Borrowing items using Closet to Career
-6. FAQ
+1. Getting Started (#getting-started)
+2. Features (#features)
+3. Architecture (#architecture)
+4. Borrowing items using Closet to Career (#borrowing-items-using-closet-to-career)
+6. FAQ (#faq)
 
 ---
 
@@ -62,12 +62,12 @@ In a second backend terminal, run:
 ```bash
 cd backend
 source .venv/bin/activate
-python manage.py run_expirer –-seconds 15
+python manage.py run_expirer --seconds 15
 ```
 
 ### Frontend Setup
 
-In a thid terminal terminal, run:
+In a third terminal, run:
 
 ```bash
 cd frontend
@@ -96,13 +96,13 @@ Selecting an item opens its detail page. Here, users can see additional informat
 
 ### Checkout
 
-Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live coutdown shows how much time is left. When a user decides to the borrow the item, it will no longer be available to other users.
+Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. When a user decides to the borrow the item, it will no longer be available to other users.
 
 ![Closet to Career Demo](borrow.gif)
 
 ### Waitlist
 
-If another user is already holding an item, another interested user can join its waitlist. In the case the original reservation expires, the next eligible users receives the reservation. 
+If another user is already holding an item, another interested user can join its waitlist. In the case the original reservation expires, the next eligible user receives the reservation. 
 
 ### List Clothing
 
@@ -132,7 +132,7 @@ Most users on the platform will be borrowers. A typical borrowing flow looks lik
 6. Complete checkout before the eight-minute timer expires.
 7. The item is marked as borrowed.
 
-The process can further be visualized with this architecture diagram.
+The process can further be visualized in the following workflow diagram.
 
 ![Borrowing Flow Diagram](borrow_flow.png)
 
