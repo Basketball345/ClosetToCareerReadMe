@@ -4,7 +4,7 @@
 
 Closet to Career connects adults seeking formal attire for professional occasions with individuals who want to earn passive income by lending clothing they already own. Our mission is to make professional clothing more accessible. 
 
-On the platform, users can view individual items, reserve them, and check out their reservations. They can also list their own clothing for others to borrow. 
+On the platform, users can view individual items, reserve them, and check out their reservations. The functionality for lenders to offer their own clothing for others to borrow is currently under development.
 
 ---
 
@@ -13,8 +13,7 @@ On the platform, users can view individual items, reserve them, and check out th
 1. [Getting Started](#getting-started)
 2. [Features](#features)
 3. [Architecture](#architecture)
-4. [Borrowing items using Closet to Career](#borrowing-items-using-closet-to-career)
-5. [FAQ](#faq)
+4. [FAQ](#faq)
 
 ---
 
@@ -96,19 +95,19 @@ http://localhost:5173
 
 ## Features
 
-### Browse Professional Clothing
+### Borrowing items using Closet to Career
 
-Users can browse and filter clothing currently listed on Closet to Career to find an item that fits their needs.
-
-Selecting an item opens its detail page. Here, users can see additional information about the item before deciding to reserve it.
+Most users on the platform will be borrowers. A typical borrowing workflow begins with the user creating an account or logging in if they already have one. Users can browse and filter clothing currently listed on Closet to Career to find an item that fits their needs. Selecting an item opens its detail page. Here, users can see additional information about the item before deciding to reserve it.
 
 ![Closet to Career Demo](view_item.gif)
-
-### Checkout
 
 Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. When a user decides to borrow the item, it will no longer be available to other users.
 
 ![Closet to Career Demo](borrow.gif)
+
+The complete workflow to borrow one item can be visualized with the following diagram: 
+
+![Borrowing Flow Diagram](borrow_flow.png)
 
 ### Waitlist
 
@@ -116,7 +115,7 @@ If another user is already holding an item, another interested user can join its
 
 ### List Clothing
 
-Users can also post items they own by providing information about the item through the Post Item page.
+Users can also post items they own by providing information about the item through the Post Item page. This feature is currently under development.
 
 ---
 
@@ -127,24 +126,6 @@ The React frontend provides the user interface for browsing, reserving, checking
 A separate reservation expiration worker periodically checks for reservations that have exceeded the eight-minute hold period. Expired reservations are released so that the item can become available to another user.
 
 ![Architecture Diagram](architecture.png)
-
----
-
-## Borrowing items using Closet to Career
-
-Most users on the platform will be borrowers. A typical borrowing flow looks like this:
-
-1. Create an account or log in.
-2. Browse available professional clothing.
-3. Select an item to view its details.
-4. Reserve the item.
-5. Open the cart and review the reservation.
-6. Complete checkout before the eight-minute timer expires.
-7. The item is marked as borrowed.
-
-The process can further be visualized in the following workflow diagram.
-
-![Borrowing Flow Diagram](borrow_flow.png)
 
 ---
 
