@@ -101,7 +101,7 @@ Most users on the platform will be borrowers. The typical borrowing workflow beg
 
 ![Closet to Career Demo](view_item.gif)
 
-Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. Once a user decides to borrow an item, it will not be available to other users until it is returned.
+Users must reserve an item before checking it out. Each reservation is held for eight minutes before being made available to other users again; a live countdown shows how much time is left. Once a user completes checkout, the item will be unavailable to other users until it is returned.
 
 ![Closet to Career Demo](borrow.gif)
 
