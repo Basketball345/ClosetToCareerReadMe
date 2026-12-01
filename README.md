@@ -34,10 +34,15 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Apply the database migrations and load the demo data.
+Apply the database migrations.
 
 ```bash
 python manage.py migrate
+```
+
+Optionally, load the demo data to test the application without manually creating items:
+
+```bash
 python manage.py seed_demo
 ```
 
@@ -147,16 +152,6 @@ The reservation period prevents an item from being held indefinitely. It gives t
 ### Can I use Closet to Career without PostgreSQL?
 
 Yes. The application can use SQLite for a simple local development environment. PostgreSQL is also supported.
-
-### How can I load items without manually creating them? For testing purposes.
-
-Run:
-
-```bash
-python manage.py seed_demo
-```
-
-This populates the application with demo data that can be used to test the main workflows.
 
 ### Can the same account both borrow and list clothing?
 
